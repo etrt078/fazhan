@@ -33,6 +33,7 @@ const elements = {
   commentList: document.getElementById("commentList"),
   relatedList: document.getElementById("relatedList"),
   linkWheel: document.getElementById("linkWheel"),
+  taskList: document.getElementById("taskList"),
   footerKeyword: document.getElementById("footerKeyword"),
   keywordCount: document.getElementById("keywordCount"),
   keywordTextarea: document.getElementById("keywordTextarea"),
@@ -134,6 +135,19 @@ const buildLinkWheel = (keyword) => {
   }));
 };
 
+const buildTasks = (keyword) => {
+  const steps = [
+    "生成主视频标题与摘要",
+    "输出三条相关推荐与卖点",
+    "准备链轮内页跳转文案",
+    "补充互动话题与评论引导",
+    "产出封面图提示词"
+  ];
+  return steps.map((step, index) => ({
+    label: `${index + 1}. ${keyword}${step}`
+  }));
+};
+
 const renderList = (target, items, renderItem) => {
   target.innerHTML = "";
   items.forEach((item) => {
@@ -172,6 +186,11 @@ const updateUI = (keyword) => {
   const linkWheel = buildLinkWheel(keyword);
   renderList(elements.linkWheel, linkWheel, (item) => `
     <a href="${item.href}">${item.label}</a>
+  `);
+
+  const tasks = buildTasks(keyword);
+  renderList(elements.taskList, tasks, (item) => `
+    <div>${item.label}</div>
   `);
 };
 
