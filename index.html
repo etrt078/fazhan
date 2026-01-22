@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>泛内页生成器 · 视频站模板</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="brand">
+        <div class="logo">VideoHub</div>
+        <nav class="nav">
+          <a href="#">首页</a>
+          <a href="#">分类</a>
+          <a href="#">排行榜</a>
+          <a href="#">直播</a>
+          <a href="#">会员</a>
+        </nav>
+      </div>
+      <div class="actions">
+        <div class="search">
+          <input id="searchInput" type="search" placeholder="搜索视频、作者、频道" />
+          <button id="searchButton">搜索</button>
+        </div>
+        <button id="refreshButton" class="primary">换一组关键词</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="player">
+        <div class="player-surface">
+          <div class="play-icon">▶</div>
+          <div class="player-overlay">
+            <span class="badge">高清</span>
+            <span class="badge">互动弹幕</span>
+          </div>
+        </div>
+        <div class="player-meta">
+          <h1 id="videoTitle">加载中...</h1>
+          <div class="meta-row">
+            <span id="videoTags"></span>
+            <span id="videoStats"></span>
+          </div>
+        </div>
+        <div class="channel-card">
+          <div class="avatar" id="channelAvatar">UP</div>
+          <div class="channel-info">
+            <div class="channel-name" id="channelName">频道名称</div>
+            <div class="channel-desc" id="channelDesc">频道介绍</div>
+          </div>
+          <button class="secondary">关注</button>
+        </div>
+        <div class="interaction">
+          <button>👍 点赞</button>
+          <button>⭐ 收藏</button>
+          <button>🔗 分享</button>
+          <button>💬 评论</button>
+        </div>
+        <div class="description" id="videoDesc"></div>
+        <div class="comments">
+          <h2>热门评论</h2>
+          <ul id="commentList"></ul>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <section class="panel">
+          <h2>关键词导入</h2>
+          <p>支持 TXT/JSON，每行一个关键词。导入后会自动用于生成页面。</p>
+          <textarea id="keywordTextarea" rows="6" placeholder="请输入关键词，回车分隔"></textarea>
+          <div class="panel-actions">
+            <button id="applyKeywords">应用关键词</button>
+            <label class="file-btn">
+              导入文件
+              <input id="keywordFile" type="file" accept=".txt,.json" />
+            </label>
+          </div>
+          <p class="hint">已加载 <span id="keywordCount">0</span> 个关键词。</p>
+        </section>
+
+        <section class="panel">
+          <h2>链轮导航</h2>
+          <p>系统会为当前关键词生成一组可跳转的内页链接。</p>
+          <ul id="linkWheel" class="link-wheel"></ul>
+        </section>
+
+        <section class="panel">
+          <h2>相关视频</h2>
+          <ul id="relatedList" class="related"></ul>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      <span>泛内页程序 · 视频站模板 · 自动轮换关键词与内容</span>
+      <span id="footerKeyword"></span>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
